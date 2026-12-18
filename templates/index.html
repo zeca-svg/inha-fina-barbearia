@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a0a0a">
+  <meta name="description" content="Corte preciso, atendimento no seu tempo. Agende sua visita à barbearia.">
+  <title>LINHA FINA — Barbearia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="{{ url_for('static', filename='script.js') }}" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="wordmark" href="#inicio" aria-label="Linha Fina, início">LF<span>.</span></a>
+    <nav class="main-nav" aria-label="Navegação principal">
+      <a href="#manifesto">Manifesto</a>
+      <a href="#servicos">Serviços</a>
+      <a href="#galeria">Galeria</a>
+      <a href="#visite">Visite</a>
+    </nav>
+    <button class="button button-small header-book" type="button" data-open-booking>Agendar <span aria-hidden="true">↗</span></button>
+    <button class="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false">
+      <span></span><span></span>
+    </button>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="hero-image" role="img" aria-label="Barbeiro trabalhando em uma barbearia moderna"></div>
+      <div class="hero-shade"></div>
+      <div class="hero-content">
+        <p class="eyebrow"><span class="live-dot"></span> BARBEARIA • DESDE 2018</p>
+        <h1>PRECISÃO<br>EM CADA <span>CORTE.</span></h1>
+        <div class="hero-bottom">
+          <p>Seu estilo, sem pausa.<br>Atitude em cada detalhe.</p>
+          <button class="button" type="button" data-open-booking>Agendar agora <span aria-hidden="true">↗</span></button>
+        </div>
+      </div>
+      <div class="hero-index"><span>01</span> / 04</div>
+      <a class="scroll-cue" href="#manifesto"><span></span> ROLE PARA DESCOBRIR</a>
+    </section>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="flash-stack" aria-live="polite">
+          {% for category, message in messages %}
+            <p class="flash flash-{{ category }}">{{ message }}</p>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    <section class="manifesto section-wrap" id="manifesto">
+      <div class="section-label"><span>01 / NOSSA ESSÊNCIA</span><span>SEM ATALHOS. SÓ PRECISÃO.</span></div>
+      <div class="manifesto-grid">
+        <h2 class="display-heading reveal">NÃO É SÓ<br>UM <span>CORTE.</span></h2>
+        <div class="manifesto-copy reveal">
+          <span class="crosshair" aria-hidden="true">✳</span>
+          <p class="lead">É como você entra.<br>É como você sai.</p>
+          <p>Na Linha Fina, técnica encontra atitude. Cada detalhe tem intenção — do primeiro traço ao último acabamento. Sem pressa no corte. Sem pausa no seu estilo.</p>
+          <a class="text-link" href="#servicos">ENCONTRE SEU PRÓXIMO VISUAL <span>↘</span></a>
+        </div>
+      </div>
+      <div class="manifesto-stats">
+        <div><strong>06<span>+</span></strong><span>ANOS DE ESTRADA</span></div>
+        <div><strong>4.9<span>★</span></strong><span>AVALIAÇÃO DOS CLIENTES</span></div>
+        <div><strong>100<span>%</span></strong><span>ATENÇÃO AO DETALHE</span></div>
+      </div>
+    </section>
+
+    <section class="services section-wrap" id="servicos">
+      <div class="section-label"><span>02 / SERVIÇOS</span><span>FEITO PRA VOCÊ.</span></div>
+      <div class="section-heading reveal">
+        <h2 class="display-heading">ESCOLHA<br>SUA <span>LINHA.</span></h2>
+        <p>Ritual completo ou retoque rápido.<br>O próximo passo é seu.</p>
+      </div>
+      <div class="service-grid">
+        {% for service in services %}
+        <article class="service-card reveal">
+          <span class="service-number">0{{ loop.index }}</span>
+          <div class="service-icon" aria-hidden="true">{% if loop.index == 1 %}✳{% elif loop.index == 2 %}〰{% elif loop.index == 3 %}✦{% else %}⌁{% endif %}</div>
+          <h3>{{ service.nome }}</h3>
+          <p>{{ service.descricao }}</p>
+          <div class="service-meta"><span>{{ service.duracao_min }} MIN</span><strong>R$ {{ "%.2f"|format(service.preco)|replace(".", ",") }}</strong></div>
+          <button class="service-book" type="button" data-open-booking data-service="{{ service.id }}">RESERVAR <span>↗</span></button>
+        </article>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section class="gallery section-wrap" id="galeria">
+      <div class="section-label"><span>03 / NA CADEIRA</span><span>O TRABALHO FALA.</span></div>
+      <div class="gallery-intro reveal">
+        <h2 class="display-heading">FEITO À<br><span>MÃO.</span></h2>
+        <p>Precisão não se explica.<br>Se percebe.</p>
+      </div>
+      <div class="gallery-grid">
+        <figure class="gallery-item gallery-tall reveal">
+          <img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=1100&q=85" alt="Barbeiro finalizando um corte masculino" loading="lazy">
+          <figcaption><span>01 / O DETALHE</span><span>CORTE CLÁSSICO</span></figcaption>
+        </figure>
+        <figure class="gallery-item gallery-wide reveal">
+          <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=1100&q=85" alt="Interior de uma barbearia contemporânea" loading="lazy">
+          <figcaption><span>02 / O AMBIENTE</span><span>DO SEU JEITO</span></figcaption>
+        </figure>
+        <figure class="gallery-item reveal">
+          <img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=900&q=85" alt="Barbeiro trabalhando com precisão" loading="lazy">
+          <figcaption><span>03 / A TÉCNICA</span><span>SEM ATALHOS</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="visit section-wrap" id="visite">
+      <div class="section-label"><span>04 / CHEGA MAIS</span><span>PORTA ABERTA. CADEIRA PRONTA.</span></div>
+      <div class="visit-grid">
+        <div class="visit-main reveal">
+          <h2 class="display-heading">SEU PRÓXIMO<br>CORTE <span>COMEÇA<br>AQUI.</span></h2>
+          <button class="button" type="button" data-open-booking>Agendar agora <span aria-hidden="true">↗</span></button>
+        </div>
+        <div class="visit-details reveal">
+          <div class="detail-block">
+            <h3>ONDE</h3>
+            <p>Rua Exemplo, 123<br>Centro, São Paulo — SP</p>
+            <a class="text-link" href="https://maps.google.com/?q=barbearia+centro+Sao+Paulo" target="_blank" rel="noreferrer">ABRIR NO MAPA <span>↗</span></a>
+          </div>
+          <div class="detail-block">
+            <h3>QUANDO</h3>
+            <div class="hours-row"><span>SEG — SÁB</span><span>09:00 — 19:00</span></div>
+            <div class="hours-row"><span>DOMINGO</span><span>FECHADO</span></div>
+          </div>
+          <div class="detail-block">
+            <h3>FALA COM A GENTE</h3>
+            <a href="tel:+5511999999999">(11) 99999-9999</a>
+            <a href="https://wa.me/5511999999999" target="_blank" rel="noreferrer">WhatsApp ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="wordmark footer-mark" href="#inicio">LF<span>.</span></a>
+    <p>PRECISÃO EM CADA CORTE. ATITUDE EM CADA DETALHE.</p>
+    <a href="#inicio">VOLTAR AO TOPO ↑</a>
+    <small>© 2026 LINHA FINA BARBEARIA</small>
+  </footer>
+
+  <dialog class="booking-dialog" id="booking-dialog" aria-labelledby="booking-title">
+    <div class="dialog-top">
+      <span>RESERVA LINHA FINA</span>
+      <button class="dialog-close" type="button" aria-label="Fechar" data-close-booking>×</button>
+    </div>
+    <h2 class="display-heading" id="booking-title">BORA<br><span>MARCAR.</span></h2>
+    <p class="dialog-copy">Escolha seu serviço e horário. A cadeira é sua.</p>
+    <form action="{{ url_for('book_appointment') }}" method="post" class="booking-form">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <label>SEU NOME<input name="cliente_nome" autocomplete="name" maxlength="120" required placeholder="Como podemos te chamar?"></label>
+      <label>WHATSAPP<input name="cliente_telefone" type="tel" autocomplete="tel" maxlength="30" required placeholder="(11) 99999-9999"></label>
+      <label>SERVIÇO
+        <select name="servico_id" id="service-select" required>
+          <option value="">Escolha seu serviço</option>
+          {% for service in services %}<option value="{{ service.id }}">{{ service.nome }} — R$ {{ "%.2f"|format(service.preco)|replace(".", ",") }}</option>{% endfor %}
+        </select>
+      </label>
+      <div class="form-row">
+        <label>DATA<input type="date" name="data" id="booking-date" min="{{ today }}" value="{{ today }}" required></label>
+        <label>HORÁRIO
+          <select name="horario" id="booking-time" required disabled>
+            <option value="">Carregando horários...</option>
+          </select>
+        </label>
+      </div>
+      <p class="form-feedback" id="booking-feedback" aria-live="polite"></p>
+      <button class="button form-submit" type="submit">Confirmar agendamento <span>↗</span></button>
+      <p class="form-note">O horário fica confirmado após o envio do formulário.</p>
+    </form>
+  </dialog>
+</body>
+</html>
