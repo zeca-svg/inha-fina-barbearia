@@ -12,3 +12,5 @@ Thumbs.db
 Desktop.ini
 $RECYCLE.BIN/
 *.log
+.neon
+node_modules/

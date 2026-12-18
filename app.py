@@ -25,6 +25,7 @@ from psycopg2 import errors
 from psycopg2.extras import RealDictCursor
 
 load_dotenv()
+load_dotenv(".env.local")
 
 app = Flask(__name__)
 DATABASE_URL = os.getenv("DATABASE_URL")
